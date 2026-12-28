@@ -49,8 +49,16 @@ public class Sensor {
 
     static String getWindowTitle(){
         return runCommand("osascript",
-                    "-e",
-                "tell application \"System Events\" to get name of window 1 of (first application process whose frontmost is true)");
+                    "-e", """
+                        tell application "System Events"
+                            set p to first application process whose frontmost is true
+                            if (count of windows of p) > 0 then
+                                return name of window 1 of p
+                            else
+                                return ""
+                            end if
+                        end tell
+                        """);
     }
 
     static String getIdleSeconds(){
