@@ -6,11 +6,20 @@ void main(){
 
 static void takeSample(){
     try{
-        String sample = LocalDateTime.now()+"|" + Sensor.getFrontmostApp()+" | "+ Sensor.getWindowTitle() + " | "+Sensor.getIdleSeconds();
+        String sample = new Sample(LocalDateTime.now().toString(),Sensor.getFrontmostApp(),Sensor.getWindowTitle() ,Sensor.getIdleSeconds()).toJson();
         System.out.println(sample);
+        append(sample);
     }catch (Exception e){
         System.err.println(e);
     }
+}
+
+static void append(String line) throws IOException{
+    Path dir = Path.of(System.getProperty("user.home"),".screenlog");
+    Path file  = dir.resolve(LocalDate.now() + ".jsonl");
+
+    Files.createDirectories(dir);
+    Files.writeString(file, line + "\n", StandardOpenOption.CREATE, StandardOpenOption.APPEND);
 }
 
 
