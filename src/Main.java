@@ -6,7 +6,16 @@ void main(){
 
 static void takeSample(){
     try{
-        String sample = new Sample(LocalDateTime.now().toString(),Sensor.getFrontmostApp(),Sensor.getWindowTitle() ,Sensor.getIdleSeconds()).toJson();
+        String app = Sensor.getFrontmostApp();
+        String site = null;
+        String title;
+        if ("Google Chrome".equals(app)) {
+            site = Sensor.getBrowserSite();
+            title = Sensor.getBrowserTitle();
+        }else {
+            title = Sensor.getWindowTitle();
+        }
+        String sample = new Sample(LocalDateTime.now().toString(),app,title ,site,Sensor.getIdleSeconds()).toJson();
         System.out.println(sample);
         append(sample);
     }catch (Exception e){
@@ -26,5 +35,4 @@ static void append(String line) throws IOException{
 static void runSensor(){
     var scheduler = Executors.newSingleThreadScheduledExecutor();
         scheduler.scheduleAtFixedRate(()->takeSample(), 0, 15, TimeUnit.SECONDS);
-
 }

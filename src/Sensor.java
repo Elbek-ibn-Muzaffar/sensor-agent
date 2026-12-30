@@ -1,4 +1,5 @@
 import java.io.BufferedReader;
+import java.net.URI;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -63,5 +64,23 @@ public class Sensor {
 
     static String getIdleSeconds(){
         return runCommand("sh", "-c", "ioreg -c IOHIDSystem | awk '/HIDIdleTime/ {print int($NF/1000000000); exit}'");
+    }
+
+    private static String hostOf(String url){
+        if (url == null) return null;
+        try {
+            return URI.create(url).getHost();
+        } catch (IllegalArgumentException e){
+            return null;
+        }
+    }
+
+    static String getBrowserSite(){
+        String url = runCommand("osascript" , "-e", "tell application \"Google Chrome\" to get URL of active tab of front window");
+        return hostOf(url);
+    }
+
+    static String getBrowserTitle(){
+        return runCommand("osascript","-e", "tell application \"Google Chrome\" to get title of active tab of front window");
     }
 }

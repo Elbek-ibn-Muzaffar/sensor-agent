@@ -1,4 +1,4 @@
-public record Sample(String ts, String app, String title, String idle) {
+public record Sample(String ts, String app, String title,String site, String idle) {
     private static String escape(String s){
         s = s.replace("\\", "\\\\");
         s = s.replace("\t", "\\t");
@@ -17,6 +17,7 @@ public record Sample(String ts, String app, String title, String idle) {
                 + ",\"app\":" + quote(app)
                 + ",\"title\":" + quote(title)
                 + ",\"idle\":" + idle
+                + ",\"site\":" + quote(site)
                 + "}";
     }
 }
